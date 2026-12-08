@@ -39,6 +39,7 @@ jobs:
           s = s.replace("</body>", badge + "</body>") if "</body>" in s else s + badge
           open(p, "w", encoding="utf-8").write(s)
           PYEOF
+      - uses: actions/checkout@v4
       - name: Add article page
         run: |
           set -e
