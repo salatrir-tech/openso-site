@@ -39,6 +39,11 @@ jobs:
           s = s.replace("</body>", badge + "</body>") if "</body>" in s else s + badge
           open(p, "w", encoding="utf-8").write(s)
           PYEOF
+      - name: Add article page
+        run: |
+          set -e
+          cp article-desk-gadgets.html site/desk-gadgets.html
+          echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://openso.xyz/</loc></url><url><loc>https://openso.xyz/desk-gadgets.html</loc></url></urlset>' > site/sitemap.xml
       - uses: actions/configure-pages@v5
         with:
           enablement: true
